@@ -1,15 +1,15 @@
-import React, { useState, useEffect } from 'react';
-import ReactDOM from 'react-dom/client';
+import React from 'react';
+import * as ReactDOM from 'react-dom/client';
 import { config } from './config.js';
 
 const room = new WebsimSocket();
 
 function App() {
     const [items, setItems] = React.useState([]);
-    const [newItem, setNewItem] = useState('');
-    const [isCreator, setIsCreator] = useState(false);
-    const [creatorUsername, setCreatorUsername] = useState('');
-    const [loading, setLoading] = useState(true);
+    const [newItem, setNewItem] = React.useState('');
+    const [isCreator, setIsCreator] = React.useState(false);
+    const [creatorUsername, setCreatorUsername] = React.useState('');
+    const [loading, setLoading] = React.useState(true);
 
     // Get the items using React's useSyncExternalStore
     const listItems = React.useSyncExternalStore(
@@ -17,7 +17,7 @@ function App() {
         room.collection('list_item').getList
     );
 
-    useEffect(() => {
+    React.useEffect(() => {
         // Check if current user is the creator
         async function checkCreator() {
             try {
@@ -36,7 +36,7 @@ function App() {
         checkCreator();
     }, []);
 
-    useEffect(() => {
+    React.useEffect(() => {
         // Sort the items by creation date (oldest first)
         if (listItems) {
             const sortedItems = [...listItems].sort((a, b) => 
@@ -121,4 +121,3 @@ function App() {
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(<App />);
-
